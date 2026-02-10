@@ -1,39 +1,45 @@
-//https://jsonplaceholder.org/users/1
+const app=Vue.createApp({
+    data(){
+        return {
+            books:[
+                {
+                    title:"you don't know js",
+                    author:"Hlaing Min Than",
+                    age:20,
+                    img:"imgs/php1.jpg",
+                    isFav:true
+                }, 
+                {
+                    title:"Book2",
+                    author:"aung aung",
+                    age:25,
+                    img:"imgs/php2.jpg",
+                    isFav:false
+                },
+                {
+                    title:"Book3",
+                    author:"Kyaw Kyaw",
+                    age:50,
+                    img:"imgs/php3.jpg",
+                    isFav:true
+                },
+            ],            
+            showBook:true,
+            link:"https://google.com"
+        }
+    }, 
+    methods:{
+       clickHandler(book) {
+        book.isFav=!book.isFav;
+       }
+    },
+    computed:{
+        filteredBooks(){
+            return this.books.filter(book=>{
+                return book.isFav;
+            });
+        }
+    }
+});
 
-let request = new XMLHttpRequest();
-
-// request.addEventListener("readystatechange", () => {
-//     console.log(request, request.readyState);
-// })
-
-// request.open("GET","https://jsonplaceholder.typicode.com/users");
-// request.open(
-//   "GET",
-//   "https://jsonplaceholder.org/comments"
-// );
-
-fetch('proxy.php')
-  .then(res => res.json())
-  .then(data => console.log(data));
-
-
-// request.send();
-
-
-// fetch('https://jsonplaceholder.org/users')
-//     .then(response => {
-//         if (!response.ok) {
-//             throw new Error('Network response was not ok');
-//         }
-//         return response.json();
-//         }
-//     )
-//     .then(users => {
-//         console.log(users);
-//     }
-//     )
-//     .catch(error => {
-//         console.error('There was a problem with the fetch operation:', error);
-//     }
-//     );
-
+app.mount('#app');

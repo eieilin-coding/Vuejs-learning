@@ -4,11 +4,63 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <!-- <script src="https://unpkg.com/vue@3.0.2"></script> -->
+     <style>
+        li {
+            list-style: none;           
+        }
+        .favourite {
+             background-color: blueviolet;
+        }
+     </style>
 </head>
 <body>
-    <h1>JS Basic</h1>
-    <script src="index.js">
-        
-    </script>
+    <h1>Learning Vue3 </h1>
+
+
+
+
+
+
+
+    <div id="app">
+
+
+       <div v-if="showBook">
+            <ul v-for="book in filteredBooks">
+                <li :class="{favourite:book.isFav}"  @click="clickHandler(book)">
+                <img :src="book.img" width="300" height="200">
+                <h2>Book - {{book.title}}</h2>
+                <h4>Author - {{book.author}}</h4>
+                <h4>Author age is {{book.age}}</h4>
+                <hr>
+                </li>
+            </ul>
+       </div>
+       <button @click="showBook=!showBook">
+            <span v-if="showBook">hide</span>
+            <span v-if="showBook===false">show</span>
+       </button>
+
+       <br>
+
+       <!-- <a :href="link">google</a> -->
+
+       <!-- <div class="box" @mouseover="mouseoverHandler">Mouse over</div>
+       <div class="box" @mouseleave="mouseleaveHandler">Mouse leave</div>
+       <div class="box" @dblclick="dblclickHandler">Double Click</div> -->
+    </div>
+
+
+
+
+
+
+
+
+
+
+    <script src="app.js"></script>
 </body>
 </html>
